@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DERA LUXE | Luxury Female Fashion & Ready-to-Wear</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display for luxury headings & Plus Jakarta Sans for clean UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        dera: {
+                            blush: '#FFF5F8',
+                            soft: '#FCE7F3',
+                            rose: '#F43F5E',
+                            pink: '#EC4899',
+                            deep: '#9D174D',
+                            gold: '#D4AF37',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-b from-pink-50 via-white to-pink-50/60 text-stone-800 font-sans antialiased selection:bg-pink-200 selection:text-pink-900 overflow-x-hidden">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-pink-950 text-pink-100 text-xs sm:text-sm py-2.5 px-4 text-center tracking-wide font-medium">
+        ✨ Based in Bayelsa • Worldwide Express Delivery 🌍 • Instant Checkout with <span class="text-emerald-300 font-bold underline decoration-emerald-400">OPay</span>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-pink-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-pink-600 to-rose-400 flex items-center justify-center text-white font-serif font-bold text-xl shadow-md shadow-pink-200 group-hover:scale-105 transition-transform">
+                    D
+                </div>
+                <div>
+                    <span class="font-serif text-2xl font-bold tracking-wider text-pink-950 block leading-none">DERA LUXE</span>
+                    <span class="text-[10px] uppercase tracking-[0.22em] text-pink-500 font-semibold">Bayelsa • Worldwide</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-stone-600">
+                <a href="#collections" class="hover:text-pink-600 transition-colors">New Arrivals</a>
+                <a href="#collections" onclick="filterProducts('Dresses')" class="hover:text-pink-600 transition-colors">Luxury Dresses</a>
+                <a href="#collections" onclick="filterProducts('Two-Piece')" class="hover:text-pink-600 transition-colors">Two-Piece Sets</a>
+                <a href="#collections" onclick="filterProducts('Occasion')" class="hover:text-pink-600 transition-colors">Evening & Glam</a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-pink-900 bg-pink-100/80 hover:bg-pink-200 border border-pink-200 transition-all" title="Edit Clothes, Prices & Store Info">
+                    <i data-lucide="sliders-horizontal" class="w-4 h-4 text-pink-600"></i>
+                    <span>Edit Store</span>
+                </button>
+                <a href="#collections" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold text-pink-700 bg-pink-50 hover:bg-pink-100 border border-pink-200 transition-all">
+                    Order Now
+                </a>
+                <button onclick="toggleCart(true)" class="relative p-3 rounded-full bg-pink-600 text-white hover:bg-pink-700 shadow-md shadow-pink-200 transition-all active:scale-95 flex items-center gap-2" aria-label="Open Shopping Bag">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span class="hidden sm:inline text-sm font-semibold">Bag</span>
+                    <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-pink-950 text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center border-2 border-white shadow">
+                        0
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden pt-8 pb-16 sm:pt-14 sm:pb-24">
+        <!-- Decorative Soft Pink Blurs -->
+        <div class="absolute top-0 left-1/4 w-96 h-96 bg-pink-200/40 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-0 right-1/4 w-96 h-96 bg-rose-200/40 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-6 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-pink-200 shadow-sm text-pink-700 text-xs font-semibold uppercase tracking-widest">
+                        <span class="w-2 h-2 rounded-full bg-pink-500 animate-pulse"></span>
+                        The Rosé & Silk Edit '26
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-pink-950 leading-[1.15]">
+                        Effortless Elegance, <br>
+                        <span class="italic font-normal text-pink-600">Tailored for Queens.</span>
+                    </h1>
+
+                    <p class="text-stone-600 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Crafted in Bayelsa and shipped to queens across Nigeria & worldwide. Shop our luxury ready-to-wear pieces with instant OPay checkout.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#collections" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-pink-600 to-rose-500 text-white font-semibold text-base shadow-lg shadow-pink-300/60 hover:shadow-pink-400/70 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                            <span>Order Your Look</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </a>
+                        <button onclick="quickOrderFeatured()" class="w-full sm:w-auto px-7 py-4 rounded-full bg-white text-pink-900 font-semibold text-base border-2 border-pink-200 hover:border-pink-400 hover:bg-pink-50 transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-pink-500"></i>
+                            <span>Instant Order: Blush Silk Gown</span>
+                        </button>
+                    </div>
+
+                    <!-- Payment Trust Badges -->
+                    <div class="pt-6 border-t border-pink-100 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs text-stone-500 font-medium">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 font-bold border border-emerald-200">OPay</span>
+                            <span>Instant OPay Wallet & Bank Transfer</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-md bg-pink-50 text-pink-700 font-bold border border-pink-200">100% Verified</span>
+                            <span>Direct Store Settlement</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Showcase Card -->
+                <div class="lg:col-span-6">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <div class="rounded-[2rem] overflow-hidden bg-white p-3 shadow-2xl shadow-pink-200/70 border border-pink-100">
+                            <div class="relative rounded-[1.5rem] overflow-hidden aspect-[4/5] bg-pink-100">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=80" 
+                                    onerror="this.src='https://placehold.co/800x1000/FCE7F3/9D174D?text=DERA+LUXE+COUTURE'"
+                                    alt="Dera Luxe Signature Blush Dress" 
+                                    class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-700"
+                                >
+                                <!-- Floating Price / Quick Order Tag -->
+                                <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-pink-100 flex items-center justify-between gap-3">
+                                    <div>
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-pink-600">Bestseller</span>
+                                        <h3 class="font-serif font-bold text-stone-900 text-base sm:text-lg">Amara Blush Satin Maxi</h3>
+                                        <p class="text-pink-700 font-bold text-sm">₦68,000</p>
+                                    </div>
+                                    <button onclick="addToCart(1, true)" class="px-4 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white text-xs sm:text-sm font-semibold shadow transition-all shrink-0">
+                                        Order Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collection & Catalog Section -->
+    <section id="collections" class="py-16 bg-white border-t border-pink-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-pink-500">Curated Ready-To-Wear</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pink-950">Shop Dera Luxe Pieces</h2>
+                <p class="text-stone-500 text-sm sm:text-base">Select your size, add items to your shopping bag, or click <strong class="text-pink-700">Order Now</strong> for instant checkout.</p>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12" id="category-filters">
+                <button onclick="filterProducts('All')" data-cat="All" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold bg-pink-600 text-white shadow-md shadow-pink-200 transition-all">
+                    All Pieces
+                </button>
+                <button onclick="filterProducts('Dresses')" data-cat="Dresses" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-pink-50 text-pink-800 hover:bg-pink-100 border border-pink-200 transition-all">
+                    Luxury Dresses
+                </button>
+                <button onclick="filterProducts('Two-Piece')" data-cat="Two-Piece" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-pink-50 text-pink-800 hover:bg-pink-100 border border-pink-200 transition-all">
+                    Two-Piece Sets
+                </button>
+                <button onclick="filterProducts('Occasion')" data-cat="Occasion" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-pink-50 text-pink-800 hover:bg-pink-100 border border-pink-200 transition-all">
+                    Evening & Glam
+                </button>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Products dynamically injected via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Shop Dera Luxe / Payment Banner -->
+    <section class="py-16 bg-gradient-to-br from-pink-100/70 via-pink-50 to-white border-t border-pink-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-xl shadow-pink-100/80 border border-pink-100 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+                <div class="space-y-2.5">
+                    <div class="w-12 h-12 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center mx-auto md:mx-0">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-pink-950">Premium Fabrics</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">Crafted with breathable silk satin, rich crepe, and delicate lace tailored for a flattering silhouette.</p>
+                </div>
+
+                <div class="space-y-2.5">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto md:mx-0">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-pink-950">Instant OPay Checkout</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">Pay effortlessly in Naira via OPay Wallet or instant OPay bank transfer with one-tap confirmation.</p>
+                </div>
+
+                <div class="space-y-2.5">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto md:mx-0">
+                        <i data-lucide="globe" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-pink-950">Bayelsa to Worldwide</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed">Same-day dispatch within Yenagoa/Bayelsa, 24–48hr nationwide delivery in Nigeria, and DHL express worldwide.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-pink-950 text-pink-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <span class="font-serif text-2xl font-bold text-white tracking-wider">DERA LUXE</span>
+                <p class="text-xs text-pink-300 mt-1">Luxury Female Clothing • Yenagoa, Bayelsa State • Worldwide Shipping 🌍</p>
+            </div>
+            <div class="flex items-center gap-4 text-xs">
+                <span class="px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 font-semibold border border-emerald-400/30">OPay Direct Payment</span>
+                <span class="px-3 py-1.5 rounded-lg bg-white/10 text-white font-semibold">Instant Receipt</span>
+            </div>
+            <p class="text-xs text-pink-400">© 2026 Dera Luxe Fashion House. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- SLIDE-OVER SHOPPING CART DRAWER -->
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-stone-900/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col border-l border-pink-100">
+        <!-- Drawer Header -->
+        <div class="p-6 border-b border-pink-100 bg-pink-50/70 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i data-lucide="shopping-bag" class="w-5 h-5 text-pink-600"></i>
+                <h2 class="font-serif text-xl font-bold text-pink-950">Your Dera Luxe Bag</h2>
+            </div>
+            <button onclick="toggleCart(false)" class="p-2 rounded-full hover:bg-pink-100 text-stone-600 transition-colors" aria-label="Close bag">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Cart items rendered dynamically -->
+        </div>
+
+        <!-- Cart Summary & Checkout Trigger -->
+        <div id="cart-footer" class="p-6 border-t border-pink-100 bg-pink-50/50 space-y-4">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-stone-600">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal" class="font-semibold text-stone-900">₦0</span>
+                </div>
+                <div class="flex justify-between text-stone-600">
+                    <span id="cart-delivery-label">Delivery (Bayelsa)</span>
+                    <span id="cart-delivery" class="font-semibold text-stone-900">₦2,000</span>
+                </div>
+                <div class="flex justify-between text-base font-bold text-pink-950 pt-2 border-t border-pink-200/70">
+                    <span>Total Amount</span>
+                    <span id="cart-total" class="text-lg text-pink-600">₦0</span>
+                </div>
+            </div>
+
+            <button onclick="openCheckoutModal()" id="proceed-checkout-btn" class="w-full py-4 rounded-2xl bg-gradient-to-r from-pink-600 to-rose-500 hover:from-pink-700 hover:to-rose-600 text-white font-bold text-base shadow-lg shadow-pink-200 transition-all flex items-center justify-center gap-2">
+                <span>Order & Pay Now</span>
+                <i data-lucide="lock" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- CHECKOUT MODAL (PAYSTACK & OPAY INTEGRATION) -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/60 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-pink-100 overflow-hidden my-auto animate-[fadeIn_0.2s_ease-out]">
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-pink-600 to-rose-500 p-6 text-white flex items-center justify-between">
+                <div>
+                    <span class="text-xs uppercase tracking-widest text-pink-100 font-semibold">Dera Luxe Express Checkout</span>
+                    <h3 class="font-serif text-2xl font-bold mt-0.5">Complete Your Order</h3>
+                </div>
+                <button onclick="closeCheckoutModal()" class="p-2 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+    <!-- CHECKOUT MODAL (DIRECT OPAY PAYMENT) -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/60 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-pink-100 overflow-hidden my-auto animate-[fadeIn_0.2s_ease-out]">
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-pink-600 to-rose-500 p-6 text-white flex items-center justify-between">
+                <div>
+                    <span class="text-xs uppercase tracking-widest text-pink-100 font-semibold">Dera Luxe OPay Checkout</span>
+                    <h3 class="font-serif text-2xl font-bold mt-0.5">Complete Your Order</h3>
+                </div>
+                <button onclick="closeCheckoutModal()" class="p-2 rounded-full bg-white/15 hover:bg-white/25 text-white transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Checkout Form Body -->
+            <form id="checkout-form" onsubmit="processPayment(event)" class="p-6 space-y-5">
+                <!-- Customer Details -->
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-pink-700">1. Delivery Information</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-stone-600 mb-1">Full Name *</label>
+                            <input type="text" id="cust-name" required placeholder="e.g. Chidinma Okafor" class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-stone-600 mb-1">Phone Number *</label>
+                            <input type="tel" id="cust-phone" required placeholder="e.g. 0801 234 5678" class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400 text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-600 mb-1">Email Address (for receipt) *</label>
+                        <input type="email" id="cust-email" required placeholder="queen@example.com" class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-600 mb-1">Delivery Zone (Bayelsa, Nigeria & Worldwide) *</label>
+                        <select id="delivery-zone" onchange="updateDeliveryFee()" class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 bg-white focus:outline-none focus:ring-2 focus:ring-pink-400 text-sm font-medium text-stone-800">
+                            <option value="2000" data-label="Bayelsa (Yenagoa & Environs)">Within Bayelsa State — ₦2,000</option>
+                            <option value="4500" data-label="Other States in Nigeria">Other States in Nigeria (Lagos, Abuja, PH, etc.) — ₦4,500</option>
+                            <option value="35000" data-label="UK & Europe (DHL Express)">United Kingdom & Europe (DHL Express) — ₦35,000</option>
+                            <option value="42000" data-label="USA & Canada (DHL Express)">USA & Canada (DHL Express) — ₦42,000</option>
+                            <option value="48000" data-label="Rest of World (DHL Express)">Rest of the World (DHL Express) — ₦48,000</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-stone-600 mb-1">Full Street Address, City & Country *</label>
+                        <input type="text" id="cust-address" required placeholder="e.g. Kpansia, Yenagoa, Bayelsa OR 14 Oxford St, London, UK" class="w-full px-3.5 py-2.5 rounded-xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400 text-sm">
+                    </div>
+                </div>
+
+                <!-- OPay Direct Payment Banner -->
+                <div class="space-y-2.5 pt-2 border-t border-pink-100">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-pink-700">2. Payment Method</h4>
+                    <div class="p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50/70 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white font-extrabold flex items-center justify-center text-sm shadow-xs">
+                                OPay
+                            </div>
+                            <div>
+                                <span class="font-extrabold text-emerald-900 text-sm block">Pay with OPay</span>
+                                <span class="text-[11px] text-emerald-700 font-medium">OPay App • Instant Transfer • USSD</span>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[10px] font-bold uppercase tracking-wider">Selected</span>
+                    </div>
+                </div>
+
+                <!-- Order Total Pill -->
+                <div class="bg-pink-50 rounded-2xl p-4 flex items-center justify-between border border-pink-200/70">
+                    <div>
+                        <span class="text-xs text-stone-500 block">Total Payable (incl. delivery)</span>
+                        <span id="checkout-modal-total" class="text-xl font-extrabold text-pink-950">₦0</span>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                        Via OPay
+                    </span>
+                </div>
+
+                <!-- Submit Payment Button -->
+                <button type="submit" id="pay-now-submit" class="w-full py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base shadow-lg transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    <span>Pay Instantly with OPay</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- SIMULATED GATEWAY & RECEIPT MODAL -->
+    <div id="gateway-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/70 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden border border-stone-100 p-6 sm:p-8 text-center space-y-5">
+            <div id="gateway-content">
+                <!-- Dynamic gateway simulation & success receipt injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-pink-950 text-white px-5 py-3 rounded-full shadow-xl text-sm font-medium flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-pink-400"></i>
+        <span id="toast-message">Added to your Dera Luxe bag!</span>
+    </div>
+
+    <!-- OWNER PIN UNLOCK MODAL -->
+    <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/70 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl border border-pink-100 p-6 text-center space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center mx-auto">
+                <i data-lucide="lock" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h3 class="font-serif text-xl font-bold text-pink-950">Dera Luxe Owner Access</h3>
+                <p class="text-xs text-stone-500 mt-1">Enter your Store PIN to add clothes, change prices, or edit your shop. (Default PIN: <strong>1234</strong>)</p>
+            </div>
+            <input type="password" inputmode="numeric" id="owner-pin-input" maxlength="8" placeholder="••••" class="w-full text-center tracking-[0.5em] text-xl font-bold px-4 py-3 rounded-2xl border border-pink-200 focus:outline-none focus:ring-2 focus:ring-pink-400">
+            <div class="flex gap-2">
+                <button type="button" onclick="closePinModal()" class="flex-1 py-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold text-sm">Cancel</button>
+                <button type="button" onclick="verifyOwnerPin()" class="flex-1 py-3 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-bold text-sm shadow">Unlock Store</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- STORE MANAGER / EDIT CLOTHES MODAL (No-Code Visual Editor) -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-stone-900/70 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-pink-100 overflow-hidden my-auto max-h-[90vh] flex flex-col">
+            <!-- Modal Header -->
+            <div class="bg-pink-950 p-5 text-white flex items-center justify-between shrink-0">
+                <div>
+                    <span class="text-[11px] uppercase tracking-widest text-pink-300 font-semibold">Visual Store Editor</span>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold">Edit Dera Luxe Clothes & Info</h3>
+                </div>
+                <button onclick="closeAdminModal()" class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Scrollable Body -->
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-6 flex-1">
+                <!-- Store Payment & WhatsApp Settings -->
+                <div class="bg-pink-50/70 p-4 rounded-2xl border border-pink-200/70 space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-pink-800">1. Owner's OPay Account, WhatsApp & Store PIN</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-stone-600 mb-1">OPay Account Number (10 digits)</label>
+                            <input type="text" id="admin-opay-number" maxlength="10" placeholder="e.g. 8012345678" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white text-sm font-bold text-emerald-800">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-stone-600 mb-1">OPay Account Name</label>
+                            <input type="text" id="admin-opay-name" placeholder="e.g. Dera Luxe Fashion" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-stone-600 mb-1">WhatsApp (with 234)</label>
+                            <input type="text" id="admin-whatsapp" placeholder="2348012345678" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-stone-600 mb-1">Owner Store PIN</label>
+                            <input type="text" id="admin-pin" placeholder="1234" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white text-sm font-bold">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add New Outfit Form -->
+                <div class="bg-white p-4 rounded-2xl border border-pink-200 space-y-3 shadow-xs">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-pink-800">2. Add a New Outfit</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input type="text" id="new-prod-name" placeholder="Outfit Name (e.g. Dera Velvet Gown)" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm">
+                        <input type="number" id="new-prod-price" placeholder="Price in Naira (e.g. 65000)" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm">
+                        <select id="new-prod-cat" class="w-full px-3 py-2 rounded-xl border border-pink-200 bg-white text-sm">
+                            <option value="Dresses">Luxury Dresses</option>
+                            <option value="Two-Piece">Two-Piece Sets</option>
+                            <option value="Occasion">Evening & Glam</option>
+                        </select>
+                        <input type="text" id="new-prod-tag" placeholder="Badge (e.g. New Arrival)" class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm">
+                    </div>
+                    <input type="text" id="new-prod-desc" placeholder="Short description of the outfit..." class="w-full px-3 py-2 rounded-xl border border-pink-200 text-sm">
+                    <div class="flex flex-col sm:flex-row gap-2 items-center">
+                        <label class="w-full sm:w-auto cursor-pointer px-4 py-2 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-900 text-xs font-bold text-center transition-all">
+                            <span>📸 Pick Photo from iPhone</span>
+                            <input type="file" accept="image/*" id="new-prod-file" class="hidden" onchange="previewNewPhoto(event)">
+                        </label>
+                        <input type="text" id="new-prod-img" placeholder="Or paste image link..." class="w-full flex-1 px-3 py-2 rounded-xl border border-pink-200 text-xs">
+                    </div>
+                    <button type="button" onclick="addNewProductFromAdmin()" class="w-full py-2.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-bold text-sm transition-all">
+                        + Add Outfit to Store
+                    </button>
+                </div>
+
+                <!-- Edit Existing Outfits List -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-pink-800">3. Edit or Delete Current Outfits</h4>
+                        <button type="button" onclick="resetStoreDefaults()" class="text-xs text-rose-600 underline font-semibold">Reset Defaults</button>
+                    </div>
+                    <div id="admin-products-list" class="space-y-3">
+                        <!-- Editable cards injected dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Save Button -->
+            <div class="p-4 border-t border-pink-100 bg-pink-50 flex items-center justify-between gap-3 shrink-0">
+                <span class="text-[11px] text-emerald-700 font-semibold flex items-center gap-1">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Live Cloud Sync Active
+                </span>
+                <button type="button" onclick="saveAdminSettings()" class="px-6 py-2.5 rounded-xl bg-pink-950 hover:bg-pink-900 text-white font-bold text-sm shadow transition-all">
+                    Save & Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Logic with Live Cloud Sync (Firebase Firestore) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Default Store Settings & Catalog
+        let OPAY_ACCOUNT_NUMBER = "8000000000";
+        let OPAY_ACCOUNT_NAME = "DERA LUXE";
+        let DERA_LUXE_WHATSAPP = "2348000000000";
+        let OWNER_STORE_PIN = "1234";
+        let isOwnerUnlocked = false;
+
+        // Default Luxury Product Catalog for Dera Luxe
+        const defaultProducts = [
+            {
+                id: 1,
+                name: "Amara Blush Satin Maxi",
+                category: "Dresses",
+                price: 68000,
+                tag: "Bestseller",
+                image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80",
+                description: "Floor-sweeping rose-blush silk satin dress with a draped cowl neckline."
+            },
+            {
+                id: 2,
+                name: "Zuri Structured Two-Piece",
+                category: "Two-Piece",
+                price: 55000,
+                tag: "New Arrival",
+                image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80",
+                description: "Tailored pearl-white crop blazer paired with high-waisted wide-leg trousers."
+            },
+            {
+                id: 3,
+                name: "Chisom Rose Corset Midi",
+                category: "Occasion",
+                price: 74000,
+                tag: "Limited Edition",
+                image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=80",
+                description: "Boned sweetheart corset bodice with fluid crepe midi skirt for cocktail nights."
+            },
+            {
+                id: 4,
+                name: "Nneka Petal Wrap Set",
+                category: "Two-Piece",
+                price: 49500,
+                tag: "Trending",
+                image: "https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=80",
+                description: "Soft pink linen-blend wrap top and flowy palazzo pants for effortless brunch chic."
+            },
+            {
+                id: 5,
+                name: "Dera Signature Boubou Gown",
+                category: "Dresses",
+                price: 82000,
+                tag: "Luxe Edit",
+                image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=80",
+                description: "Regal flowing silk-chiffon boubou embellished with subtle hand-beaded crystal trim."
+            },
+            {
+                id: 6,
+                name: "Toluwanimi Sequin Slip",
+                category: "Occasion",
+                price: 79000,
+                tag: "Party Ready",
+                image: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=700&q=80",
+                description: "Shimmering champagne-pink micro-sequin slip gown designed to turn heads."
+            }
+        ];
+
+        let products = JSON.parse(JSON.stringify(defaultProducts));
+        let cart = [];
+        let selectedSizes = {};
+        let currentDeliveryFee = 2000;
+        let currentDeliveryLabel = "Bayelsa (Yenagoa & Environs)";
+
+        // Cloud Database Setup (Syncs owner edits live to all visitors)
+        let db = null;
+        let currentUser = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'dera-luxe-store';
+
+        async function initCloudStore() {
+            try {
+                if (typeof __firebase_config === 'undefined') return;
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                if (!currentUser) return;
+                const storeDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'storefront', 'catalog');
+                onSnapshot(storeDocRef, (snap) => {
+                    if (snap.exists()) {
+                        const data = snap.data();
+                        if (Array.isArray(data.products)) {
+                            products = data.products;
+                            const activeCat = document.querySelector('.filter-btn.active')?.dataset.cat || 'All';
+                            renderProducts(activeCat);
+                            if (!document.getElementById('admin-modal').classList.contains('hidden')) {
+                                renderAdminProducts();
+                            }
+                        }
+                        if (data.whatsapp) DERA_LUXE_WHATSAPP = data.whatsapp;
+                        if (data.opayNumber) OPAY_ACCOUNT_NUMBER = data.opayNumber;
+                        if (data.opayName) OPAY_ACCOUNT_NAME = data.opayName;
+                        if (data.ownerPin) OWNER_STORE_PIN = data.ownerPin;
+                    }
+                }, (err) => {
+                    console.warn("Live store sync waiting:", err);
+                });
+            } catch (err) {
+                console.warn("Running in standalone mode:", err);
+            }
+        }
+
+        async function persistProducts() {
+            const activeCat = document.querySelector('.filter-btn.active')?.dataset.cat || 'All';
+            renderProducts(activeCat);
+            if (!db || !currentUser) return;
+            try {
+                const storeDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'storefront', 'catalog');
+                await setDoc(storeDocRef, {
+                    products,
+                    whatsapp: DERA_LUXE_WHATSAPP,
+                    opayNumber: OPAY_ACCOUNT_NUMBER,
+                    opayName: OPAY_ACCOUNT_NAME,
+                    ownerPin: OWNER_STORE_PIN,
+                    updatedAt: Date.now()
+                });
+            } catch (err) {
+                console.error("Failed to sync store:", err);
+            }
+        }
+
+        function formatNaira(amount) {
+            return '₦' + Number(amount || 0).toLocaleString('en-NG');
+        }
+
+        function selectSize(productId, size) {
+            selectedSizes[productId] = size;
+            document.querySelectorAll(`.size-btn-${productId}`).forEach(btn => {
+                if (btn.dataset.size === size) {
+                    btn.className = `size-btn-${productId} px-2.5 py-1 rounded-lg text-xs font-bold bg-pink-600 text-white border border-pink-600 transition-all`;
+                } else {
+                    btn.className = `size-btn-${productId} px-2.5 py-1 rounded-lg text-xs font-semibold bg-pink-50/70 text-stone-700 border border-pink-200 hover:border-pink-400 transition-all`;
+                }
+            });
+        }
+
+        function renderProducts(category = 'All') {
+            const grid = document.getElementById('product-grid');
+            const filtered = category === 'All' ? products : products.filter(p => p.category === category);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-stone-500 text-sm">No outfits in this category yet.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(product => {
+                const activeSize = selectedSizes[product.id] || 'M';
+                const sizes = ['S', 'M', 'L', 'XL'];
+                return `
+                    <div class="group bg-white rounded-3xl border border-pink-100 overflow-hidden shadow-sm hover:shadow-xl hover:shadow-pink-100/80 transition-all duration-300 flex flex-col">
+                        <div class="relative aspect-[4/5] bg-pink-50 overflow-hidden">
+                            <img 
+                                src="${product.image}" 
+                                onerror="this.src='https://placehold.co/600x750/FCE7F3/9D174D?text=DERA+LUXE'"
+                                alt="${product.name}" 
+                                class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                            >
+                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs text-pink-700 text-[11px] font-bold uppercase tracking-wider shadow-xs">
+                                ${product.tag || 'Luxe'}
+                            </span>
+                        </div>
+                        <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
+                            <div>
+                                <div class="flex items-start justify-between gap-2">
+                                    <h3 class="font-serif text-lg sm:text-xl font-bold text-stone-900 leading-snug">${product.name}</h3>
+                                    <span class="font-bold text-pink-600 text-base sm:text-lg shrink-0">${formatNaira(product.price)}</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-stone-500 mt-1.5 leading-relaxed">${product.description}</p>
+                            </div>
+
+                            <div class="space-y-4 pt-2 border-t border-pink-50">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-xs font-semibold text-stone-500">Select Size:</span>
+                                    <div class="flex items-center gap-1.5">
+                                        ${sizes.map(sz => `
+                                            <button type="button" onclick="selectSize(${product.id}, '${sz}')" data-size="${sz}"
+                                                class="size-btn-${product.id} px-2.5 py-1 rounded-lg text-xs ${sz === activeSize ? 'font-bold bg-pink-600 text-white border border-pink-600' : 'font-semibold bg-pink-50/70 text-stone-700 border border-pink-200 hover:border-pink-400'} transition-all">
+                                                ${sz}
+                                            </button>
+                                        `).join('')}
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <button type="button" onclick="addToCart(${product.id}, false)" class="py-3 px-3 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-800 font-bold text-xs sm:text-sm border border-pink-200 transition-all flex items-center justify-center gap-1.5">
+                                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                                        <span>Add to Cart</span>
+                                    </button>
+                                    <button type="button" onclick="addToCart(${product.id}, true)" class="py-3 px-3 rounded-xl bg-gradient-to-r from-pink-600 to-rose-500 hover:from-pink-700 hover:to-rose-600 text-white font-bold text-xs sm:text-sm shadow-md shadow-pink-200 transition-all flex items-center justify-center gap-1.5">
+                                        <span>Order Now</span>
+                                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function filterProducts(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = "filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold bg-pink-600 text-white shadow-md shadow-pink-200 transition-all";
+                } else {
+                    btn.className = "filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-pink-50 text-pink-800 hover:bg-pink-100 border border-pink-200 transition-all";
+                }
+            });
+            renderProducts(category);
+        }
+
+        function updateDeliveryFee() {
+            const select = document.getElementById('delivery-zone');
+            if (!select) return;
+            currentDeliveryFee = Number(select.value);
+            currentDeliveryLabel = select.options[select.selectedIndex].dataset.label || "Bayelsa";
+            updateCartUI();
+        }
+
+        // Add Item to Cart (with optional instant checkout)
+        function addToCart(productId, openCheckoutImmediately = false) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const size = selectedSizes[productId] || 'M';
+            const existingIndex = cart.findIndex(item => item.id === productId && item.size === size);
+
+            if (existingIndex > -1) {
+                cart[existingIndex].qty += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    size: size,
+                    qty: 1
+                });
+            }
+
+            updateCartUI();
+
+            if (openCheckoutImmediately) {
+                openCheckoutModal();
+            } else {
+                showToast(`${product.name} (Size ${size}) added to bag!`);
+            }
+        }
+
+        // Quick order featured item from hero
+        function quickOrderFeatured() {
+            addToCart(1, true);
+        }
+
+        // Update Quantity or Remove Item
+        function updateItemQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        // Render Cart Drawer & Badge
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-badge').textContent = totalItems;
+
+            const container = document.getElementById('cart-items-container');
+            const footer = document.getElementById('cart-footer');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-4">
+                        <div class="w-16 h-16 rounded-full bg-pink-50 text-pink-400 flex items-center justify-center">
+                            <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-serif text-lg font-bold text-stone-800">Your bag is empty</h4>
+                            <p class="text-xs text-stone-500 mt-1 max-w-xs">Explore our luxury dresses and two-piece sets to begin your order.</p>
+                        </div>
+                        <button onclick="toggleCart(false)" class="px-6 py-2.5 rounded-full bg-pink-600 text-white text-xs font-semibold hover:bg-pink-700 transition-all">
+                            Browse Collection
+                        </button>
+                    </div>
+                `;
+                footer.classList.add('hidden');
+            } else {
+                footer.classList.remove('hidden');
+                container.innerHTML = cart.map((item, idx) => `
+                    <div class="flex gap-3.5 p-3 rounded-2xl bg-pink-50/40 border border-pink-100 items-center">
+                        <img src="${item.image}" alt="${item.name}" class="w-16 h-20 rounded-xl object-cover shrink-0 bg-pink-100">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-serif font-bold text-sm text-stone-900 truncate">${item.name}</h4>
+                            <span class="text-xs text-pink-600 font-semibold">Size: ${item.size}</span>
+                            <p class="text-sm font-bold text-stone-800 mt-0.5">${formatNaira(item.price * item.qty)}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-white border border-pink-200 rounded-xl p-1">
+                            <button onclick="updateItemQty(${idx}, -1)" class="w-6 h-6 rounded-lg hover:bg-pink-50 text-pink-800 font-bold text-sm flex items-center justify-center">-</button>
+                            <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                            <button onclick="updateItemQty(${idx}, 1)" class="w-6 h-6 rounded-lg hover:bg-pink-50 text-pink-800 font-bold text-sm flex items-center justify-center">+</button>
+                        </div>
+                    </div>
+                `).join('');
+
+                const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+                const grandTotal = subtotal + currentDeliveryFee;
+
+                document.getElementById('cart-subtotal').textContent = formatNaira(subtotal);
+                document.getElementById('cart-delivery-label').textContent = `Delivery (${currentDeliveryLabel.split(' (')[0]})`;
+                document.getElementById('cart-delivery').textContent = formatNaira(currentDeliveryFee);
+                document.getElementById('cart-total').textContent = formatNaira(grandTotal);
+                document.getElementById('checkout-modal-total').textContent = formatNaira(grandTotal);
+            }
+            lucide.createIcons();
+        }
+
+        // Open/Close Cart Drawer
+        function toggleCart(open) {
+            const overlay = document.getElementById('cart-overlay');
+            const drawer = document.getElementById('cart-drawer');
+            if (open) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => drawer.classList.remove('translate-x-full'), 10);
+            } else {
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+        }
+
+        // Open/Close Checkout Modal
+        function openCheckoutModal() {
+            if (cart.length === 0) {
+                showToast("Please add at least one piece to your bag first.");
+                return;
+            }
+            toggleCart(false);
+            updateDeliveryFee();
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Copy OPay Account Number Helper
+        function copyOpayNumber() {
+            const tempInput = document.createElement('input');
+            tempInput.value = OPAY_ACCOUNT_NUMBER;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`Copied OPay Account: ${OPAY_ACCOUNT_NUMBER}`);
+        }
+
+        // Process Direct OPay Checkout Step
+        function processPayment(e) {
+            e.preventDefault();
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const email = document.getElementById('cust-email').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const totalNaira = subtotal + currentDeliveryFee;
+            const refCode = 'DLX-OPAY-' + Date.now().toString().slice(-6);
+
+            const orderItemsSummary = cart.map(i => `${i.qty}x ${i.name} (${i.size})`).join(', ');
+            const fullDeliveryDestination = `[${currentDeliveryLabel}] ${address}`;
+
+            closeCheckoutModal();
+            const gatewayModal = document.getElementById('gateway-modal');
+            const content = document.getElementById('gateway-content');
+            gatewayModal.classList.remove('hidden');
+            gatewayModal.classList.add('flex');
+
+            content.innerHTML = `
+                <div class="space-y-4 text-left">
+                    <div class="flex items-center justify-between border-b border-emerald-100 pb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-extrabold text-xs">OPay</span>
+                            <span class="font-bold text-stone-900 text-sm">Instant Transfer</span>
+                        </div>
+                        <span class="text-xs font-bold text-pink-600">${refCode}</span>
+                    </div>
+
+                    <div class="text-center py-2">
+                        <span class="text-xs text-stone-500 block">Transfer Exact Amount</span>
+                        <span class="text-3xl font-extrabold text-emerald-700">${formatNaira(totalNaira)}</span>
+                    </div>
+
+                    <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4 space-y-2.5">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-stone-500">Bank / Wallet:</span>
+                            <span class="font-extrabold text-emerald-900">OPay Digital Services</span>
+                        </div>
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="text-stone-500">Account Number:</span>
+                            <div class="flex items-center gap-2">
+                                <span class="font-extrabold text-base text-stone-900 tracking-wider">${OPAY_ACCOUNT_NUMBER}</span>
+                                <button type="button" onclick="copyOpayNumber()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">
+                                    Copy
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex justify-between text-xs">
+                            <span class="text-stone-500">Account Name:</span>
+                            <span class="font-extrabold text-stone-900 uppercase">${OPAY_ACCOUNT_NAME}</span>
+                        </div>
+                    </div>
+
+                    <p class="text-[11px] text-stone-500 text-center">
+                        Open your <strong>OPay App</strong> (or any Nigerian bank app), transfer <strong>${formatNaira(totalNaira)}</strong> to the OPay account above, then tap the button below.
+                    </p>
+
+                    <button type="button" onclick="confirmOpayTransfer('${name.replace(/'/g, "\\'")}', '${email.replace(/'/g, "\\'")}', '${fullDeliveryDestination.replace(/'/g, "\\'")}', '${formatNaira(totalNaira)}', '${refCode}', '${orderItemsSummary.replace(/'/g, "\\'")}')" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                        <span>I Have Sent the OPay Payment</span>
+                    </button>
+
+                    <button type="button" onclick="closeGatewayModal()" class="w-full py-2 text-xs text-stone-400 hover:text-stone-600 font-semibold text-center">
+                        Cancel Payment
+                    </button>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function closeGatewayModal() {
+            const gatewayModal = document.getElementById('gateway-modal');
+            gatewayModal.classList.add('hidden');
+            gatewayModal.classList.remove('flex');
+        }
+
+        function confirmOpayTransfer(name, email, address, totalFormatted, refCode, orderItemsSummary) {
+            showOrderReceipt(name, email, address, "OPay", totalFormatted, refCode, orderItemsSummary);
+        }
+
+        // Display Final Order Receipt + One-Tap WhatsApp Order Confirmation
+        function showOrderReceipt(name, email, address, gateway, totalFormatted, refCode, orderItemsSummary) {
+            const gatewayModal = document.getElementById('gateway-modal');
+            const content = document.getElementById('gateway-content');
+            gatewayModal.classList.remove('hidden');
+            gatewayModal.classList.add('flex');
+
+            const whatsappText = encodeURIComponent(
+                `Hello Dera Luxe! ✨ I just paid via OPay.\n\n*Ref:* ${refCode}\n*Name:* ${name}\n*Items:* ${orderItemsSummary}\n*Total Paid:* ${totalFormatted} (OPay)\n*Delivery Address:* ${address}\n\n(Attaching my OPay receipt screenshot now)`
+            );
+
+            content.innerHTML = `
+                <div class="space-y-5">
+                    <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                        <i data-lucide="check-circle-2" class="w-10 h-10"></i>
+                    </div>
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
+                            Paid via OPay • ${refCode}
+                        </span>
+                        <h3 class="font-serif text-2xl font-bold text-pink-950 mt-3">Order Submitted, Queen!</h3>
+                        <p class="text-sm text-stone-600 mt-1">Thank you, <strong>${name}</strong>. Tap below to send your OPay receipt on WhatsApp so Dera Luxe dispatches your order immediately.</p>
+                    </div>
+
+                    <div class="bg-pink-50/70 rounded-2xl p-4 text-left text-xs space-y-2 border border-pink-100">
+                        <div class="flex justify-between">
+                            <span class="text-stone-500">Amount Sent:</span>
+                            <span class="font-bold text-emerald-700">${totalFormatted}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-stone-500">Customer Email:</span>
+                            <span class="font-semibold text-stone-800">${email}</span>
+                        </div>
+                        <div class="flex justify-between gap-4">
+                            <span class="text-stone-500 shrink-0">Delivery To:</span>
+                            <span class="font-semibold text-stone-800 text-right">${address}</span>
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/${DERA_LUXE_WHATSAPP}?text=${whatsappText}" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Send OPay Receipt on WhatsApp</span>
+                    </a>
+
+                    <button onclick="finishOrder()" class="w-full py-3 rounded-2xl bg-pink-50 hover:bg-pink-100 text-pink-800 font-bold text-xs transition-all">
+                        Continue Shopping Dera Luxe
+                    </button>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // Reset Cart After Successful Payment
+        function finishOrder() {
+            cart = [];
+            updateCartUI();
+            const gatewayModal = document.getElementById('gateway-modal');
+            gatewayModal.classList.add('hidden');
+            gatewayModal.classList.remove('flex');
+            document.getElementById('checkout-form').reset();
+        }
+
+        // Toast Feedback Helper
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, 2800);
+        }
+
+        // =========================================================================
+        // VISUAL STORE MANAGER FUNCTIONS (EDIT CLOTHES, PRICES, PHOTOS & SETTINGS)
+        // =========================================================================
+        // VISUAL STORE MANAGER FUNCTIONS (OWNER PIN PROTECTED + LIVE SYNC)
+        // =========================================================================
+        let uploadedNewPhotoDataUrl = "";
+
+        function openAdminModal() {
+            if (!isOwnerUnlocked) {
+                document.getElementById('owner-pin-input').value = "";
+                const pinModal = document.getElementById('pin-modal');
+                pinModal.classList.remove('hidden');
+                pinModal.classList.add('flex');
+                lucide.createIcons();
+                return;
+            }
+            launchStoreEditor();
+        }
+
+        function closePinModal() {
+            const pinModal = document.getElementById('pin-modal');
+            pinModal.classList.add('hidden');
+            pinModal.classList.remove('flex');
+        }
+
+        function verifyOwnerPin() {
+            const entered = document.getElementById('owner-pin-input').value.trim();
+            if (entered === OWNER_STORE_PIN) {
+                isOwnerUnlocked = true;
+                closePinModal();
+                launchStoreEditor();
+            } else {
+                showToast("Incorrect Owner PIN. Default is 1234.");
+            }
+        }
+
+        function launchStoreEditor() {
+            document.getElementById('admin-opay-number').value = OPAY_ACCOUNT_NUMBER;
+            document.getElementById('admin-opay-name').value = OPAY_ACCOUNT_NAME;
+            document.getElementById('admin-whatsapp').value = DERA_LUXE_WHATSAPP;
+            document.getElementById('admin-pin').value = OWNER_STORE_PIN;
+            renderAdminProducts();
+            const modal = document.getElementById('admin-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function renderAdminProducts() {
+            const list = document.getElementById('admin-products-list');
+            list.innerHTML = products.map((p, idx) => `
+                <div class="p-3.5 rounded-2xl border border-pink-100 bg-pink-50/30 space-y-2.5">
+                    <div class="flex items-center gap-3">
+                        <img src="${p.image}" class="w-14 h-16 rounded-xl object-cover bg-pink-100 shrink-0">
+                        <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <input type="text" value="${p.name}" onchange="editProductField(${idx}, 'name', this.value)" class="px-2.5 py-1.5 rounded-lg border border-pink-200 bg-white text-xs font-bold" placeholder="Outfit Name">
+                            <input type="number" value="${p.price}" onchange="editProductField(${idx}, 'price', Number(this.value))" class="px-2.5 py-1.5 rounded-lg border border-pink-200 bg-white text-xs font-bold" placeholder="Price (₦)">
+                        </div>
+                        <button type="button" onclick="deleteProduct(${idx})" class="p-2 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-200" title="Remove outfit">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-white border border-pink-200 text-pink-800 text-[11px] font-bold hover:bg-pink-50">
+                            <span>📸 Change Photo</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="replaceProductPhoto(event, ${idx})">
+                        </label>
+                        <input type="text" value="${p.description}" onchange="editProductField(${idx}, 'description', this.value)" class="flex-1 min-w-[180px] px-2.5 py-1.5 rounded-lg border border-pink-200 bg-white text-xs" placeholder="Description">
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function editProductField(index, field, value) {
+            if (!products[index]) return;
+            products[index][field] = value;
+            persistProducts();
+            showToast("Outfit updated live!");
+        }
+
+        function deleteProduct(index) {
+            products.splice(index, 1);
+            persistProducts();
+            renderAdminProducts();
+            showToast("Outfit deleted from store.");
+        }
+
+        // Convert iPhone/Device Photo to Compressed Data URL so it saves smoothly
+        function compressImageFile(file, callback) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxWidth = 520;
+                    const scale = Math.min(1, maxWidth / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    callback(canvas.toDataURL('image/jpeg', 0.72));
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function replaceProductPhoto(event, index) {
+            const file = event.target.files[0];
+            if (!file) return;
+            compressImageFile(file, (dataUrl) => {
+                products[index].image = dataUrl;
+                persistProducts();
+                renderAdminProducts();
+                showToast("Outfit photo updated live!");
+            });
+        }
+
+        function previewNewPhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            compressImageFile(file, (dataUrl) => {
+                uploadedNewPhotoDataUrl = dataUrl;
+                showToast("Photo ready! Tap 'Add Outfit to Store'.");
+            });
+        }
+
+        function addNewProductFromAdmin() {
+            const name = document.getElementById('new-prod-name').value.trim();
+            const price = Number(document.getElementById('new-prod-price').value);
+            const category = document.getElementById('new-prod-cat').value;
+            const tag = document.getElementById('new-prod-tag').value.trim() || "New In";
+            const description = document.getElementById('new-prod-desc').value.trim() || "Luxury Dera Luxe ready-to-wear piece.";
+            const imgUrl = uploadedNewPhotoDataUrl || document.getElementById('new-prod-img').value.trim() || "https://placehold.co/600x750/FCE7F3/9D174D?text=DERA+LUXE";
+
+            if (!name || !price) {
+                showToast("Please enter the outfit name and price.");
+                return;
+            }
+
+            products.unshift({
+                id: Date.now(),
+                name,
+                category,
+                price,
+                tag,
+                image: imgUrl,
+                description
+            });
+
+            uploadedNewPhotoDataUrl = "";
+            document.getElementById('new-prod-name').value = "";
+            document.getElementById('new-prod-price').value = "";
+            document.getElementById('new-prod-tag').value = "";
+            document.getElementById('new-prod-desc').value = "";
+            document.getElementById('new-prod-img').value = "";
+
+            persistProducts();
+            renderAdminProducts();
+            showToast(`${name} added live to Dera Luxe!`);
+        }
+
+        function saveAdminSettings() {
+            const opayNum = document.getElementById('admin-opay-number').value.trim();
+            const opayName = document.getElementById('admin-opay-name').value.trim();
+            const wa = document.getElementById('admin-whatsapp').value.trim();
+            const newPin = document.getElementById('admin-pin').value.trim();
+            if (opayNum) OPAY_ACCOUNT_NUMBER = opayNum;
+            if (opayName) OPAY_ACCOUNT_NAME = opayName;
+            if (wa) DERA_LUXE_WHATSAPP = wa;
+            if (newPin) OWNER_STORE_PIN = newPin;
+            persistProducts();
+            closeAdminModal();
+            showToast("OPay details & Dera Luxe store saved!");
+        }
+
+        function resetStoreDefaults() {
+            products = JSON.parse(JSON.stringify(defaultProducts));
+            persistProducts();
+            renderAdminProducts();
+            showToast("Default outfits restored.");
+        }
+
+        // Expose functions globally for inline HTML handlers
+        Object.assign(window, {
+            filterProducts,
+            selectSize,
+            addToCart,
+            quickOrderFeatured,
+            updateItemQty,
+            toggleCart,
+            openCheckoutModal,
+            closeCheckoutModal,
+            updateDeliveryFee,
+            copyOpayNumber,
+            processPayment,
+            closeGatewayModal,
+            confirmOpayTransfer,
+            finishOrder,
+            openAdminModal,
+            closePinModal,
+            verifyOwnerPin,
+            closeAdminModal,
+            editProductField,
+            deleteProduct,
+            replaceProductPhoto,
+            previewNewPhoto,
+            addNewProductFromAdmin,
+            saveAdminSettings,
+            resetStoreDefaults
+        });
+
+        // Initialize Page & Live Store Sync
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts('All');
+            updateCartUI();
+            lucide.createIcons();
+            initCloudStore();
+        });
+    </script>
+</body>
+</html>
